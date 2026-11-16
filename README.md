@@ -1,0 +1,70 @@
+# Portfolio demo warm-up
+
+Scheduled visits to 12 of my portfolio demos, using their existing free hosting.
+These run in GitHub's cloud even when my laptop is off.
+
+## Schedule
+
+| Group | Frequency | What happens |
+|---|---|---|
+| Eight Azure F1 websites | Every 10 minutes, at minutes 03, 13, 23, 33, 43 and 53 | Small GET request to each homepage, with at most one retry |
+| Four Streamlit Community Cloud apps | 05:00, 11:00, 17:00 and 23:00, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and verifies the app's heading and readiness text |
+
+The complete list is in [demos.json](demos.json). The Ising project has several
+pages but is one website, so its homepage is enough for this light check.
+Azure results show that the server responded, not that every interactive feature
+was tested. The Streamlit checks open apps without changing parameters, sending
+model prompts or clicking simulation controls.
+
+## Cost boundaries
+
+Checked on 16 November 2026:
+
+- The eight Azure websites are on **F1 Free** plans. This automation makes no
+  Azure configuration changes and has no Azure credentials.
+- The four Streamlit apps use **Community Cloud**.
+- GitHub jobs use **standard `ubuntu-24.04` runners in this public repository**.
+  GitHub makes standard hosted runner usage free for public repositories.
+- No larger runners, artifact uploads, Actions caches, paid services or model
+  calls are configured. Temporary browser downloads are discarded with the runner.
+- Both jobs are guarded against execution in a private or different repository.
+- Only the exact reviewed demo hosts and homepage paths are accepted. Azure
+  redirects cannot cross hosts. Browser traffic is restricted to the selected
+  app and Streamlit's own domains; WebSockets stay on the selected app host.
+- **AFRA and the extra CoastCast Azure Container App are excluded.** These use
+  consumption billing. A manual visit to AFRA can still incur Azure charges.
+- Adding or moving a demo, changing a hosting tier, using a larger runner or
+  changing repository visibility requires a fresh cost review.
+
+This covers the scheduled checks. It is not a promise that every other resource
+in an Azure account, or every interaction by a real visitor, is free.
+
+## Check results, run now or stop
+
+Open [Actions](https://github.com/eigenreza/portfolio-demo-checks/actions), select
+a workflow and read its latest run summary. Use **Run workflow** for an extra run.
+Use its three-dot menu and **Disable workflow** to stop that schedule. The two
+schedules can be disabled independently. No deployment credentials are needed.
+
+GitHub can delay or occasionally drop scheduled jobs, particularly at the start
+of an hour. Free Azure plans also have CPU limits and no uptime guarantee.
+Warm-up reduces idle starts; it cannot guarantee continuous availability.
+
+**GitHub automatically disables schedules in public repositories after 60 days
+without repository activity.** Check Actions periodically and re-enable a disabled
+workflow if needed. This repository does not manufacture commits to bypass that rule.
+
+## Development
+
+`python -m unittest discover -s tests -v` checks the destination and repository
+guards without making network requests. The Azure checker uses only the Python
+standard library. The Streamlit checker uses the pinned Playwright release in
+`requirements.txt` and Chromium. There are no required secrets.
+
+## Platform documentation
+
+- [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- [GitHub scheduled workflows, time zones and inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+- [Azure App Service idle unloading](https://learn.microsoft.com/en-us/azure/app-service/configure-common)
+- [Azure App Service free hosting](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/)
+- [Streamlit app hibernation](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app#app-hibernation)

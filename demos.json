@@ -1,0 +1,18 @@
+{
+  "azure": [
+    {"name": "AquaRisk Norway", "url": "https://lakselus-risiko.azurewebsites.net/"},
+    {"name": "Natural Language to Application Model", "url": "https://nl-to-app-model.azurewebsites.net/"},
+    {"name": "Schema-Constrained Extraction", "url": "https://schema-constrained-extraction.azurewebsites.net/"},
+    {"name": "CoastCast Vestland", "url": "https://coastcast-bergen.azurewebsites.net/"},
+    {"name": "Foretaksrisiko", "url": "https://foretaksrisiko.azurewebsites.net/"},
+    {"name": "Agent Oversight Lab", "url": "https://agent-oversight-lab.azurewebsites.net/"},
+    {"name": "Norsk Lov RAG", "url": "https://norsk-lov-rag.azurewebsites.net/"},
+    {"name": "Ising: Optimization by Falling", "url": "https://bifurcation-ising-machines.azurewebsites.net/"}
+  ],
+  "streamlit": [
+    {"name": "Hydropower", "url": "https://hydro-stochastic-scheduling-4cbxqucbjnzmsjdzeynepg.streamlit.app/", "heading": "Realized Gain from Adaptive Reservoir Scheduling", "ready_text": "Capacity explorer (live)"},
+    {"name": "Markov-Switching Pursuit", "url": "https://markov-switching-pursuit.streamlit.app/", "heading": "Anticipate or react?", "ready_text": "Fitted on this chase:"},
+    {"name": "Calibrated Graph Forecasting", "url": "https://calibrated-graph-forecasting.streamlit.app/", "heading": "Calibrated graph forecasting", "ready_text": "Coverage and correction"},
+    {"name": "Proactive-Reactive Routing", "url": "https://proactive-reactive-rl-routing-dmcswxot8epaarzazyvbgm.streamlit.app/", "heading": "Proactive-Reactive Routing under Stochastic Returns", "ready_text": "Run Simulation"}
+  ]
+}
