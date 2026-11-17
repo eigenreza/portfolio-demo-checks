@@ -2,7 +2,7 @@ name: Free Azure demo warm-up
 
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ jobs:
   warm:
     if: github.repository == 'eigenreza/portfolio-demo-checks' && github.event.repository.private == false && github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 9
     steps:
       - name: Read reviewed configuration
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6

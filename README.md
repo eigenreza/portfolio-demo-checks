@@ -7,8 +7,20 @@ These run in GitHub's cloud even when my laptop is off.
 
 | Group | Frequency | What happens |
 |---|---|---|
-| Eight Azure F1 websites | Every 10 minutes, at minutes 03, 13, 23, 33, 43 and 53 | Small GET request to each homepage, with at most one retry |
-| Four Streamlit Community Cloud apps | 05:00, 11:00, 17:00 and 23:00, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and verifies the app's heading and readiness text |
+| Eight Azure F1 websites | Requested every 10 minutes, at minutes 07, 17, 27, 37, 47 and 57 | Small GET request to each homepage; up to four attempts within a seven-minute startup window |
+| Four Streamlit Community Cloud apps | 05:17, 11:17, 17:17 and 23:17, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and allows up to eight minutes for the app's heading and readiness text |
+
+These are requested start times, not guaranteed execution times. On 16-17 November
+2026, the run history showed large gaps despite an enabled ten-minute schedule.
+The updated schedules avoid the top of the hour, but this does not remove GitHub's
+scheduler limitations. An independent free timer is recommended for regular
+Azure homepage visits; none has been enabled yet.
+
+Azure requests have a 90-second timeout and retry after 15, 30 and 45 seconds,
+with the last request shortened to fit the seven-minute window. All eight sites
+start checking together. Persistent errors still fail the workflow and name the
+affected demos in its annotations and summary; successful sites remain listed.
+Blocked redirects and permanent HTTP errors are not retried.
 
 The complete list is in [demos.json](demos.json). The Ising project has several
 pages but is one website, so its homepage is enough for this light check.
@@ -18,7 +30,7 @@ model prompts or clicking simulation controls.
 
 ## Cost boundaries
 
-Checked on 16 November 2026:
+Rechecked on 17 November 2026:
 
 - The eight Azure websites are on **F1 Free** plans. This automation makes no
   Azure configuration changes and has no Azure credentials.
@@ -57,7 +69,8 @@ workflow if needed. This repository does not manufacture commits to bypass that 
 ## Development
 
 `python -m unittest discover -s tests -v` checks the destination and repository
-guards without making network requests. The Azure checker uses only the Python
+guards, workflow cost boundaries, retry recovery and timeout limits without
+making network requests or waiting. The Azure checker uses only the Python
 standard library. The Streamlit checker uses the pinned Playwright release in
 `requirements.txt` and Chromium. There are no required secrets.
 

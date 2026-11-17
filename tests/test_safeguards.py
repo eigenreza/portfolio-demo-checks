@@ -10,6 +10,21 @@ import warm_demos as warm
 
 
 class CostSafeguards(unittest.TestCase):
+    def test_workflows_use_only_guarded_public_standard_runners(self):
+        workflows = list((warm.ROOT / '.github' / 'workflows').glob('*.yml'))
+        self.assertEqual({path.name for path in workflows}, {'azure.yml', 'streamlit.yml'})
+        for path in workflows:
+            text = path.read_text(encoding='utf-8')
+            with self.subTest(workflow=path.name):
+                self.assertEqual(text.count('runs-on:'), 1)
+                self.assertIn('runs-on: ubuntu-24.04', text)
+                self.assertIn("github.repository == 'eigenreza/portfolio-demo-checks'", text)
+                self.assertIn("github.event.repository.private == false", text)
+                self.assertIn("github.event.repository.visibility == 'public'", text)
+                self.assertIn('permissions:\n  contents: read', text)
+                for prohibited in ('upload-artifact@', 'actions/cache@', 'secrets.', 'self-hosted', 'azure/login@'):
+                    self.assertNotIn(prohibited, text)
+
     def test_only_reviewed_free_deployments(self):
         inventory = warm.load_demos()
         self.assertEqual(len(inventory['azure']), 8)
