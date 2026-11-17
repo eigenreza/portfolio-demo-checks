@@ -1,20 +1,25 @@
 # Portfolio demo warm-up
 
 Scheduled visits to 12 of my portfolio demos, using their existing free hosting.
-These run in GitHub's cloud even when my laptop is off.
+These run in GitHub's cloud even when my laptop is off. An independent free
+cron-job.org backup also visits the eight Azure homepages.
 
 ## Schedule
 
 | Group | Frequency | What happens |
 |---|---|---|
 | Eight Azure F1 websites | Requested every 10 minutes, at minutes 07, 17, 27, 37, 47 and 57 | Small GET request to each homepage; up to four attempts within a seven-minute startup window |
+| Independent Azure backup on cron-job.org | Every 10 minutes, staggered across minutes 01-08, then 11-18 and so on | One homepage GET per site, with the service's 30-second timeout |
 | Four Streamlit Community Cloud apps | 05:17, 11:17, 17:17 and 23:17, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and allows up to eight minutes for the app's heading and readiness text |
 
 These are requested start times, not guaranteed execution times. On 16-17 November
 2026, the run history showed large gaps despite an enabled ten-minute schedule.
 The updated schedules avoid the top of the hour, but this does not remove GitHub's
-scheduler limitations. An independent free timer is recommended for regular
-Azure homepage visits; none has been enabled yet.
+scheduler limitations. The independent cron-job.org backup was enabled on
+17 November 2026. All eight jobs completed their first scheduled visit
+successfully between 04:41 and 04:48 Europe/Oslo. This verifies the first cycle,
+not a guarantee of future uninterrupted service. GitHub retains the longer
+startup checks and the four Streamlit browser checks.
 
 Azure requests have a 90-second timeout and retry after 15, 30 and 45 seconds,
 with the last request shortened to fit the seven-minute window. All eight sites
@@ -39,6 +44,9 @@ Rechecked on 17 November 2026:
   GitHub makes standard hosted runner usage free for public repositories.
 - No larger runners, artifact uploads, Actions caches, paid services or model
   calls are configured. Temporary browser downloads are discarded with the runner.
+- cron-job.org is a free service. Its eight backup jobs request only the reviewed
+  public Azure homepages, using GET with no authentication, headers or request
+  body. Response-body storage is off. No GitHub or Azure credentials are shared.
 - Both jobs are guarded against execution in a private or different repository.
 - Only the exact reviewed demo hosts and homepage paths are accepted. Azure
   redirects cannot cross hosts. Browser traffic is restricted to the selected
@@ -57,6 +65,17 @@ Open [Actions](https://github.com/eigenreza/portfolio-demo-checks/actions), sele
 a workflow and read its latest run summary. Use **Run workflow** for an extra run.
 Use its three-dot menu and **Disable workflow** to stop that schedule. The two
 schedules can be disabled independently. No deployment credentials are needed.
+
+Manage the independent backup in the [cron-job.org console](https://console.cron-job.org/jobs).
+Each of the eight jobs is enabled and uses the Europe/Oslo time zone. Select
+**History** to inspect executions, or **Edit**, turn **Enable job** off, and save
+to stop a job. Notifications for individual failures and recoveries are off;
+the default notification if a job is disabled after repeated failures is on.
+The service may disable a job after too many failures, so check that notice.
+Its 30-second timeout can still expire during a cold start; the patient GitHub
+checks remain useful. The backup does not include AFRA, paid Container Apps,
+Streamlit, Late Data Lab or Tender Benchmark Lab. The latter two remain outside
+the reviewed automatic inventory in this repository.
 
 GitHub can delay or occasionally drop scheduled jobs, particularly at the start
 of an hour. Free Azure plans also have CPU limits and no uptime guarantee.
@@ -81,3 +100,4 @@ standard library. The Streamlit checker uses the pinned Playwright release in
 - [Azure App Service idle unloading](https://learn.microsoft.com/en-us/azure/app-service/configure-common)
 - [Azure App Service free hosting](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/)
 - [Streamlit app hibernation](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app#app-hibernation)
+- [cron-job.org free service and execution limits](https://cron-job.org/en/faq/)
