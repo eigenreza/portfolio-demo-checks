@@ -27,7 +27,7 @@ class CostSafeguards(unittest.TestCase):
 
     def test_only_reviewed_free_deployments(self):
         inventory = warm.load_demos()
-        self.assertEqual(len(inventory['azure']), 8)
+        self.assertEqual(len(inventory['azure']), 12)
         self.assertEqual(len(inventory['streamlit']), 4)
         for group in inventory.values():
             for app in group:

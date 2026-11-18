@@ -7,7 +7,11 @@
     {"name": "Foretaksrisiko", "url": "https://foretaksrisiko.azurewebsites.net/"},
     {"name": "Agent Oversight Lab", "url": "https://agent-oversight-lab.azurewebsites.net/"},
     {"name": "Norsk Lov RAG", "url": "https://norsk-lov-rag.azurewebsites.net/"},
-    {"name": "Ising: Optimization by Falling", "url": "https://bifurcation-ising-machines.azurewebsites.net/"}
+    {"name": "Ising: Optimization by Falling", "url": "https://bifurcation-ising-machines.azurewebsites.net/"},
+    {"name": "Maritime Satellite Pipeline", "url": "https://maritime-satellite-pipeline.azurewebsites.net/"},
+    {"name": "Shipping Performance Analytics", "url": "https://shipping-performance-analytics.azurewebsites.net/"},
+    {"name": "Late Data Lab", "url": "https://late-data-lab.azurewebsites.net/"},
+    {"name": "Tender Benchmark Lab", "url": "https://tender-benchmark-lab.azurewebsites.net/"}
   ],
   "streamlit": [
     {"name": "Hydropower", "url": "https://hydro-stochastic-scheduling-4cbxqucbjnzmsjdzeynepg.streamlit.app/", "heading": "Realized Gain from Adaptive Reservoir Scheduling", "ready_text": "Capacity explorer (live)"},

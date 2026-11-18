@@ -1,15 +1,15 @@
 # Portfolio demo warm-up
 
-Scheduled visits to 12 of my portfolio demos, using their existing free hosting.
+Scheduled visits to 16 of my portfolio demos, using their existing free hosting.
 These run in GitHub's cloud even when my laptop is off. An independent free
-cron-job.org backup also visits the eight Azure homepages.
+cron-job.org backup also visits the twelve Azure homepages.
 
 ## Schedule
 
 | Group | Frequency | What happens |
 |---|---|---|
-| Eight Azure F1 websites | Requested every 10 minutes, at minutes 07, 17, 27, 37, 47 and 57 | Small GET request to each homepage; up to four attempts within a seven-minute startup window |
-| Independent Azure backup on cron-job.org | Every 10 minutes, staggered across minutes 01-08, then 11-18 and so on | One homepage GET per site, with the service's 30-second timeout |
+| Twelve Azure F1 websites | Requested every 10 minutes, at minutes 07, 17, 27, 37, 47 and 57 | Small GET request to each homepage; up to four attempts within a seven-minute startup window |
+| Independent Azure backup on cron-job.org | Each site every 10 minutes, with staggered start minutes | One homepage GET per site, with the service's 30-second timeout |
 | Four Streamlit Community Cloud apps | 05:17, 11:17, 17:17 and 23:17, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and allows up to eight minutes for the app's heading and readiness text |
 
 These are requested start times, not guaranteed execution times. On 16-17 November
@@ -19,10 +19,15 @@ scheduler limitations. The independent cron-job.org backup was enabled on
 17 November 2026. All eight jobs completed their first scheduled visit
 successfully between 04:41 and 04:48 Europe/Oslo. This verifies the first cycle,
 not a guarantee of future uninterrupted service. GitHub retains the longer
-startup checks and the four Streamlit browser checks.
+startup checks and the four Streamlit browser checks. On 18 November, a fresh
+review of all 23 repositories found four free Azure demos missing from the
+schedules: Maritime Satellite Pipeline, Shipping Performance Analytics,
+Late Data Lab and Tender Benchmark Lab. These are now included in both the
+GitHub inventory and the independent backup. AFRA remains manual and is
+excluded from both systems.
 
 Azure requests have a 90-second timeout and retry after 15, 30 and 45 seconds,
-with the last request shortened to fit the seven-minute window. All eight sites
+with the last request shortened to fit the seven-minute window. All twelve sites
 start checking together. Persistent errors still fail the workflow and name the
 affected demos in its annotations and summary; successful sites remain listed.
 Blocked redirects and permanent HTTP errors are not retried.
@@ -35,16 +40,16 @@ model prompts or clicking simulation controls.
 
 ## Cost boundaries
 
-Rechecked on 17 November 2026:
+Rechecked on 18 November 2026:
 
-- The eight Azure websites are on **F1 Free** plans. This automation makes no
+- All twelve Azure websites were verified live on **F1 Free** plans. This automation makes no
   Azure configuration changes and has no Azure credentials.
 - The four Streamlit apps use **Community Cloud**.
 - GitHub jobs use **standard `ubuntu-24.04` runners in this public repository**.
   GitHub makes standard hosted runner usage free for public repositories.
 - No larger runners, artifact uploads, Actions caches, paid services or model
   calls are configured. Temporary browser downloads are discarded with the runner.
-- cron-job.org is a free service. Its eight backup jobs request only the reviewed
+- cron-job.org is a free service. Its twelve backup jobs request only the reviewed
   public Azure homepages, using GET with no authentication, headers or request
   body. Response-body storage is off. No GitHub or Azure credentials are shared.
 - Both jobs are guarded against execution in a private or different repository.
@@ -67,15 +72,14 @@ Use its three-dot menu and **Disable workflow** to stop that schedule. The two
 schedules can be disabled independently. No deployment credentials are needed.
 
 Manage the independent backup in the [cron-job.org console](https://console.cron-job.org/jobs).
-Each of the eight jobs is enabled and uses the Europe/Oslo time zone. Select
+Each of the twelve jobs is enabled and uses the Europe/Oslo time zone. Select
 **History** to inspect executions, or **Edit**, turn **Enable job** off, and save
 to stop a job. Notifications for individual failures and recoveries are off;
 the default notification if a job is disabled after repeated failures is on.
 The service may disable a job after too many failures, so check that notice.
 Its 30-second timeout can still expire during a cold start; the patient GitHub
-checks remain useful. The backup does not include AFRA, paid Container Apps,
-Streamlit, Late Data Lab or Tender Benchmark Lab. The latter two remain outside
-the reviewed automatic inventory in this repository.
+checks remain useful. The backup excludes AFRA and paid Container Apps.
+The four Streamlit apps use the GitHub browser checks only.
 
 GitHub can delay or occasionally drop scheduled jobs, particularly at the start
 of an hour. Free Azure plans also have CPU limits and no uptime guarantee.

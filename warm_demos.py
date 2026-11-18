@@ -27,6 +27,8 @@ AZURE_HOSTS = frozenset({
     "schema-constrained-extraction.azurewebsites.net", "coastcast-bergen.azurewebsites.net",
     "foretaksrisiko.azurewebsites.net", "agent-oversight-lab.azurewebsites.net",
     "norsk-lov-rag.azurewebsites.net", "bifurcation-ising-machines.azurewebsites.net",
+    "maritime-satellite-pipeline.azurewebsites.net", "shipping-performance-analytics.azurewebsites.net",
+    "late-data-lab.azurewebsites.net", "tender-benchmark-lab.azurewebsites.net",
 })
 STREAMLIT_HOSTS = frozenset({
     "hydro-stochastic-scheduling-4cbxqucbjnzmsjdzeynepg.streamlit.app",
