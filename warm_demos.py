@@ -1,7 +1,7 @@
 """Scheduled health checks for explicitly reviewed free portfolio deployments.
 
 No credentials, paid model calls, simulations, artifact uploads, or cloud changes.
-Azure checks only request the root HTML; Streamlit checks verify the loaded app.
+Azure checks only request reviewed homepages or health endpoints; Streamlit checks verify the loaded app.
 """
 import argparse
 import asyncio
@@ -29,11 +29,16 @@ AZURE_HOSTS = frozenset({
     "norsk-lov-rag.azurewebsites.net", "bifurcation-ising-machines.azurewebsites.net",
     "maritime-satellite-pipeline.azurewebsites.net", "shipping-performance-analytics.azurewebsites.net",
     "late-data-lab.azurewebsites.net", "tender-benchmark-lab.azurewebsites.net",
+    "marine-forecast-verification.azurewebsites.net", "shopfloor-mlops.azurewebsites.net",
+})
+HEALTH_ONLY_HOSTS = frozenset({
+    "marine-forecast-verification.azurewebsites.net", "shopfloor-mlops.azurewebsites.net",
 })
 STREAMLIT_HOSTS = frozenset({
     "hydro-stochastic-scheduling-4cbxqucbjnzmsjdzeynepg.streamlit.app",
     "markov-switching-pursuit.streamlit.app", "calibrated-graph-forecasting.streamlit.app",
     "proactive-reactive-rl-routing-dmcswxot8epaarzazyvbgm.streamlit.app",
+    "speech-enhancement-latency-lab.streamlit.app",
 })
 
 
@@ -49,10 +54,11 @@ def check_public_repository():
 
 def validate_url(url, allowed_hosts):
     parsed = urllib.parse.urlsplit(url)
+    paths = ("/health",) if parsed.hostname in HEALTH_ONLY_HOSTS else ("", "/")
     if (parsed.scheme != "https" or parsed.hostname not in allowed_hosts
             or parsed.username or parsed.password or parsed.port not in (None, 443)
-            or parsed.query or parsed.fragment or parsed.path not in ("", "/")):
-        raise ValueError("Blocked destination outside the reviewed free root URLs.")
+            or parsed.query or parsed.fragment or parsed.path not in paths):
+        raise ValueError("Blocked destination outside the reviewed free URLs.")
     return parsed.hostname
 
 
@@ -68,7 +74,7 @@ def load_demos():
 
 
 def browser_host_allowed(host, app_host):
-    # Only Community Cloud itself is needed to load these four reviewed apps.
+    # Only Community Cloud itself is needed to load the reviewed apps.
     # Fail closed for third-party APIs, including paid AI and Container Apps.
     return host in {app_host, "streamlit.io"} or host.endswith(".streamlit.io")
 

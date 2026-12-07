@@ -27,8 +27,8 @@ class CostSafeguards(unittest.TestCase):
 
     def test_only_reviewed_free_deployments(self):
         inventory = warm.load_demos()
-        self.assertEqual(len(inventory['azure']), 12)
-        self.assertEqual(len(inventory['streamlit']), 4)
+        self.assertEqual(len(inventory['azure']), 14)
+        self.assertEqual(len(inventory['streamlit']), 5)
         for group in inventory.values():
             for app in group:
                 self.assertNotIn('azurecontainerapps.io', app['url'])
@@ -50,6 +50,13 @@ class CostSafeguards(unittest.TestCase):
         for url in forbidden:
             with self.subTest(url=url), self.assertRaises(ValueError):
                 warm.validate_url(url, allowed)
+
+    def test_new_backends_allow_only_health(self):
+        for host in warm.HEALTH_ONLY_HOSTS:
+            self.assertEqual(warm.validate_url(f'https://{host}/health', warm.AZURE_HOSTS), host)
+            for path in ('/', '/ask', '/assistant', '/audit', '/score', '/health?run=true'):
+                with self.subTest(host=host, path=path), self.assertRaises(ValueError):
+                    warm.validate_url(f'https://{host}{path}', warm.AZURE_HOSTS)
 
     def test_http_redirect_cannot_reach_paid_deployment(self):
         redirect = warm.SameHostRedirects()
