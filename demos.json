@@ -20,6 +20,7 @@
     {"name": "Markov-Switching Pursuit", "url": "https://markov-switching-pursuit.streamlit.app/", "heading": "Anticipate or react?", "ready_text": "Fitted on this chase:"},
     {"name": "Calibrated Graph Forecasting", "url": "https://calibrated-graph-forecasting.streamlit.app/", "heading": "Calibrated graph forecasting", "ready_text": "Coverage and correction"},
     {"name": "Proactive-Reactive Routing", "url": "https://proactive-reactive-rl-routing-dmcswxot8epaarzazyvbgm.streamlit.app/", "heading": "Proactive-Reactive Routing under Stochastic Returns", "ready_text": "Run Simulation"},
-    {"name": "Speech Enhancement Latency Lab", "url": "https://speech-enhancement-latency-lab.streamlit.app/", "heading": "Start here", "ready_text": "Quality against computing cost"}
+    {"name": "Speech Enhancement Latency Lab", "url": "https://speech-enhancement-latency-lab.streamlit.app/", "heading": "Start here", "ready_text": "Quality against computing cost"},
+    {"name": "Diffusion Sampler Numerics", "url": "https://diffusion-sampler-numerics.streamlit.app/", "heading": "Watch it sample", "ready_text": "Sampling noise level"}
   ]
 }

@@ -28,7 +28,7 @@ class CostSafeguards(unittest.TestCase):
     def test_only_reviewed_free_deployments(self):
         inventory = warm.load_demos()
         self.assertEqual(len(inventory['azure']), 14)
-        self.assertEqual(len(inventory['streamlit']), 5)
+        self.assertEqual(len(inventory['streamlit']), 6)
         for group in inventory.values():
             for app in group:
                 self.assertNotIn('azurecontainerapps.io', app['url'])

@@ -39,6 +39,7 @@ STREAMLIT_HOSTS = frozenset({
     "markov-switching-pursuit.streamlit.app", "calibrated-graph-forecasting.streamlit.app",
     "proactive-reactive-rl-routing-dmcswxot8epaarzazyvbgm.streamlit.app",
     "speech-enhancement-latency-lab.streamlit.app",
+    "diffusion-sampler-numerics.streamlit.app",
 })
 
 

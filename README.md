@@ -1,6 +1,6 @@
 # Portfolio demo warm-up
 
-Scheduled visits to 19 of my portfolio demos, using their existing free hosting.
+Scheduled visits to 20 of my portfolio demos, using their existing free hosting.
 These run in GitHub's cloud even when my laptop is off. An independent free
 cron-job.org backup also visits the fourteen Azure homepages or health endpoints.
 
@@ -10,7 +10,7 @@ cron-job.org backup also visits the fourteen Azure homepages or health endpoints
 |---|---|---|
 | Fourteen Azure F1 deployments | Requested every 10 minutes, at minutes 07, 17, 27, 37, 47 and 57 | Small GET request to each reviewed homepage or health endpoint; up to four attempts within a seven-minute startup window |
 | Independent Azure backup on cron-job.org | Each site every 10 minutes | One reviewed GET per site, with the service's 30-second timeout |
-| Five Streamlit Community Cloud apps | 05:17, 11:17, 17:17 and 23:17, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and allows up to eight minutes for the app's heading and readiness text |
+| Six Streamlit Community Cloud apps | 05:17, 11:17, 17:17 and 23:17, Europe/Oslo | Browser opens each app, clicks its wake-up button if present, and allows up to eight minutes for the app's heading and readiness text |
 
 These are requested start times, not guaranteed execution times. On 16-17 November
 2026, the run history showed large gaps despite an enabled ten-minute schedule.
@@ -38,6 +38,15 @@ neither was visited because a zero-cost wake-up could not be guaranteed.
 The new cron-job.org jobs are 9026942 (Marine) and 9026944 (Shopfloor), enabled
 every ten minutes in Europe/Oslo, with response storage off.
 
+On 9 December 2026, a review of all 27 repositories found two new demos.
+Diffusion Sampler Numerics was added to the Streamlit schedule. Its initial
+view computes a small local numerical example on Community Cloud; no paid
+model service is used, and the check does not press Play or change parameters.
+Cobot Skill Learning is a static GitHub Pages site with browser-side models
+and simulation, so it does not need a server wake-up schedule. All fourteen
+Azure deployments remain on F1 Free plans. AFRA and the older CoastCast
+Container App remain excluded because Consumption billing is still enabled.
+
 Azure requests have a 90-second timeout and retry after 15, 30 and 45 seconds,
 with the last request shortened to fit the seven-minute window. All fourteen sites
 start checking together. Persistent errors still fail the workflow and name the
@@ -52,11 +61,11 @@ model prompts or clicking simulation controls.
 
 ## Cost boundaries
 
-Rechecked on 7 December 2026:
+Rechecked on 9 December 2026:
 
 - All fourteen Azure deployments were verified live on **F1 Free** plans. This automation makes no
   Azure configuration changes and has no Azure credentials.
-- The five Streamlit apps use **Community Cloud**.
+- The six Streamlit apps use **Community Cloud**.
 - GitHub jobs use **standard `ubuntu-24.04` runners in this public repository**.
   GitHub makes standard hosted runner usage free for public repositories.
 - No larger runners, artifact uploads, Actions caches, paid services or model
@@ -92,7 +101,7 @@ the default notification if a job is disabled after repeated failures is on.
 The service may disable a job after too many failures, so check that notice.
 Its 30-second timeout can still expire during a cold start; the patient GitHub
 checks remain useful. The backup excludes AFRA and paid Container Apps.
-The five Streamlit apps use the GitHub browser checks only.
+The six Streamlit apps use the GitHub browser checks only.
 
 GitHub can delay or occasionally drop scheduled jobs, particularly at the start
 of an hour. Free Azure plans also have CPU limits and no uptime guarantee.
